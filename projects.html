@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects | Sacha Stines</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    /* ── Page header ── */
+    .page-header {
+      padding: 160px 0 70px;
+      text-align: center;
+    }
+    .page-header h1 {
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      letter-spacing: -0.05em;
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+    .page-header p {
+      color: var(--muted);
+      max-width: 650px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+    }
+
+    /* ── Project section ── */
+    .project-section {
+      padding: 80px 0;
+      border-top: 1px solid var(--line);
+    }
+    .project-section:first-of-type { border-top: none; }
+
+    .project-intro {
+      margin-bottom: 36px;
+    }
+    .project-intro .project-number {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .project-intro h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      letter-spacing: -0.04em;
+      margin-bottom: 14px;
+    }
+    .project-intro .description {
+      color: var(--muted);
+      max-width: 760px;
+      margin-bottom: 18px;
+    }
+    .project-intro .rationale {
+      padding: 18px 22px;
+      background: rgba(110, 231, 255, 0.05);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 760px;
+    }
+    .project-intro .rationale strong { color: var(--text); }
+
+    /* ── 3-image clickable grid ── */
+    .img-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    @media (max-width: 900px) { .img-grid { grid-template-columns: 1fr; } }
+
+    .img-tile {
+      position: relative;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      min-height: 280px;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      transition: transform 0.35s ease, border-color 0.35s ease;
+    }
+    .img-tile:hover {
+      transform: translateY(-6px);
+      border-color: rgba(110, 231, 255, 0.4);
+    }
+    .img-tile img {
+      width: 100%;
+      height: 100%;
+      min-height: 280px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .img-tile:hover img { transform: scale(1.06); }
+
+    .img-tile-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 16px 18px;
+      background: linear-gradient(180deg, transparent, rgba(7,10,18,0.92));
+    }
+    .img-tile-overlay h4 { font-size: 0.98rem; margin-bottom: 4px; }
+    .img-tile-overlay p  { color: #bfc6d6; font-size: 0.86rem; }
+
+    .img-tile .zoom-icon {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px; height: 36px;
+      background: rgba(10,12,18,0.7);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      font-size: 0.85rem;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .img-tile:hover .zoom-icon { opacity: 1; }
+
+    /* lightbox uses inline styles — no class rules needed */
+
+    /* ── Back button ── */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+    .back-btn:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html#home" class="brand">Sacha Jack <span>Stines</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html#home">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="projects.html" class="active">Projects</a>
+        <a href="index.html#resume">Resume</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+      <div class="container">
+        <a href="index.html#projects" class="back-btn">
+          <i class="fa-solid fa-arrow-left"></i> Back to Portfolio
+        </a>
+        <div class="badge reveal" style="justify-content:center;">
+          <i class="fa-solid fa-layer-group"></i> Sample Works
+        </div>
+        <h1 class="reveal">Featured <span style="color:var(--accent);">Projects</span></h1>
+        <p class="reveal">
+          Three projects demonstrating technical infrastructure, web development,
+          and hardware administration skills. Click any image for a closer look.
+        </p>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         PROJECT 1 — NETWORK INFRASTRUCTURE
+    ════════════════════════════════════════════ -->
+    <section class="project-section section" id="network">
+      <div class="container">
+        <div class="project-intro reveal">
+          <span class="project-number">Project 01</span>
+          <h2>Network Infrastructure Project</h2>
+          <p class="description">
+            This project covers the full design and deployment of an enterprise-style
+            network environment. It includes Active Directory configuration, Group
+            Policy deployment, pfSense firewall setup, network topology planning,
+            SQL database integration, and AWS cloud lab exercises.
+          </p>
+          <div class="rationale">
+            <strong>Description:</strong> A structured IT infrastructure lab project simulating real-world
+            enterprise network deployment from physical topology planning through
+            to service configuration and security policy enforcement.<br><br>
+            <strong>Primary skills highlighted:</strong> Network design, Active Directory &amp; GPO, pfSense firewall, AWS cloud.<br>
+            <strong>Secondary skills highlighted:</strong> Technical documentation, troubleshooting methodology, security policy administration.
+          </div>
+          <div class="tag-wrap" style="margin-top:18px;">
+            <span class="tag">Active Directory</span>
+            <span class="tag">GPO</span>
+            <span class="tag">pfSense</span>
+            <span class="tag">AWS</span>
+            <span class="tag">Windows Server</span>
+            <span class="tag">SQL</span>
+          </div>
+        </div>
+
+        <!-- 3 CLICKABLE IMAGES -->
+        <div class="img-grid reveal">
+
+          <div class="img-tile"
+               data-title="Network Topology &amp; Server Deployment"
+               data-desc="Planned and deployed a multi-segment network with routers, switches, and server infrastructure. Configured IP addressing schemes, routing between subnets, and physical server hardware setup to support the full domain environment."
+               data-skills="Network Design, Subnetting, Server Hardware, IP Addressing"
+               data-src="images/networking.jpeg">
+            <img src="images/network 1.jpeg" alt="Network topology and server deployment" />
+            <div class="zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+            <div class="img-tile-overlay">
+              <h4>Network Topology &amp; Server Deployment</h4>
+              <p>Multi-segment network with switches, routers, and server hardware.</p>
+            </div>
+          </div>
+
+          <div class="img-tile"
+               data-title="Active Directory &amp; Group Policy"
+               data-desc="Configured a Windows Server domain with Active Directory Domain Services, created Organizational Units, managed user accounts and security groups, and deployed Group Policy Objects to enforce desktop settings, drive mappings, and software restrictions."
+               data-skills="Active Directory, GPO, Windows Server, Domain Services"
+               data-src="images/WhatsApp Image 2026-03-24 at 11.21.35 PM (1).jpeg">
+            <img src="images/network2.jpeg" alt="Active Directory and Group Policy" />
+            <div class="zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+            <div class="img-tile-overlay">
+              <h4>Active Directory &amp; Group Policy</h4>
+              <p>Domain setup, OUs, user accounts, and GPO enforcement.</p>
+            </div>
+          </div>
+
+          <div class="img-tile"
+               data-title="pfSense Firewall &amp; AWS Cloud Lab"
+               data-desc="Deployed and configured pfSense as the perimeter firewall, setting up NAT rules, firewall policies, and VPN access. Complemented on-premises infrastructure with AWS cloud lab exercises including EC2 instances, VPC networking, and security group configuration."
+               data-skills="pfSense, Firewall Rules, NAT, AWS EC2, VPC, Security Groups"
+               data-src="images/networking.jpeg">
+            <img src="images/ChatGPT Image Apr 13, 2026, 08_34_51 AM.png" alt="pfSense firewall and AWS cloud lab" />
+            <div class="zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+            <div class="img-tile-overlay">
+              <h4>pfSense Firewall &amp; AWS Cloud Lab</h4>
+              <p>Perimeter firewall rules, NAT, VPN, and AWS EC2/VPC exercises.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         PROJECT 2 — WEB DEVELOPMENT
+    ════════════════════════════════════════════ -->
+    <section class="project-section section" id="webdev">
+      <div class="container">
+        <div class="project-intro reveal">
+          <span class="project-number">Project 02</span>
+          <h2>Web Development Project</h2>
+          <p class="description">
+            A complete front-end portfolio website built from scratch using HTML, CSS,
+            and JavaScript. The project demonstrates responsive layout design, modern
+            dark-theme aesthetics, smooth scroll and intersection observer animations,
+            mobile navigation, and clean visual hierarchy throughout.
+          </p>
+          <div class="rationale">
+            <strong>Description:</strong> A professionally designed personal portfolio website that serves as
+            the primary showcase for skills, projects, and professional identity —
+            built entirely with hand-coded HTML, CSS, and JavaScript without any framework.<br><br>
+            <strong>Primary skills highlighted:</strong> HTML5, CSS3 (custom properties, grid, flexbox), JavaScript (DOM, IntersectionObserver), responsive design.<br>
+            <strong>Secondary skills highlighted:</strong> UX layout principles, accessibility, visual branding, cross-device compatibility.
+          </div>
+          <div class="tag-wrap" style="margin-top:18px;">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Responsive</span>
+            <span class="tag">UX Design</span>
+          </div>
+        </div>
+
+        <!-- 3 CLICKABLE IMAGES -->
+        <div class="img-grid reveal">
+
+          <div class="img-tile"
+          data-title="Photography Portfolio Website"
+          data-desc="Designed and built a complete photography portfolio website for sachastinesphotography. Features a full-screen hero image, smooth navigation, gallery section, contact form, and client reviews page — all built with clean HTML, CSS, and JavaScript."
+          data-skills="HTML, CSS, JavaScript, Web Design, Photography, Layout Design"
+          data-src="images/web.png">
+            <img src="images/web.png" alt="Homepage hero layout" />
+            <div class="zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+            <div class="img-tile-overlay">
+                <h4>Photography Portfolio Website</h4>
+              <p>A complete photography website with gallery, contact, and client reviews pages.</p>
+            </div>
+          </div>
+
+          <div class="img-tile"
+               data-title="Projects &amp; Gallery Sections"
+               data-desc="Built interactive project cards with hover-scale image galleries, overlay captions, skill tags, and smooth reveal animations using the IntersectionObserver API. Each section adapts fluidly between three-column desktop and single-column mobile layouts."
+               data-skills="CSS Flexbox, CSS Grid, JavaScript IntersectionObserver, Hover Animations"
+               data-src="images/2.png">
+            <img src="images/2.png" alt="Projects and gallery sections" />
+            <div class="zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+            <div class="img-tile-overlay">
+              <h4>Projects &amp; Gallery Sections</h4>
+              <p>Interactive cards, overlay captions, and scroll-reveal animations.</p>
+            </div>
+          </div>
+
+          <div class="img-tile"
+               data-title="Mobile Responsive Navigation"
+               data-desc="Implemented a fully responsive hamburger navigation menu using JavaScript event listeners and CSS class toggling. The site reflows cleanly across all breakpoints — 1024px tablet and 760px mobile — with stacked layouts and touch-friendly tap targets."
+               data-skills="JavaScript DOM, CSS Media Queries, Mobile Navigation, Accessibility"
+               data-src="images/project-web-3.jpg">
+            <img src="images/web3.png" alt="Mobile responsive navigation" />
+            <div class="zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+            <div class="img-tile-overlay">
+              <h4>Mobile Responsive Navigation</h4>
+              <p>Hamburger menu, CSS breakpoints, and touch-friendly layouts.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         PROJECT 3 — COMPUTER LAB SETUP & MAINTENANCE
+    ════════════════════════════════════════════ -->
+    <section class="project-section section" id="lab">
+      <div class="container">
+        <div class="project-intro reveal">
+          <span class="project-number">Project 03</span>
+          <h2>Setup &amp; Maintenance of Computer Lab</h2>
+          <p class="description">
+            Complete setup and ongoing maintenance of a multi-workstation computer lab.
+            Work included hardware assembly and installation, operating system imaging,
+            software deployment, user account configuration, and a scheduled preventive
+            maintenance program to ensure reliable lab availability.
+          </p>
+          <div class="rationale">
+            <strong>Description:</strong> A hands-on IT support project involving the full lifecycle of a computer
+            lab — from initial hardware setup and OS deployment through to routine
+            maintenance and end-user support procedures.<br><br>
+            <strong>Primary skills highlighted:</strong> Hardware installation, OS imaging, software deployment, lab administration.<br>
+            <strong>Secondary skills highlighted:</strong> User account management, preventive maintenance scheduling, technical documentation, IT support communication.
+          </div>
+          <div class="tag-wrap" style="margin-top:18px;">
+            <span class="tag">Hardware Setup</span>
+            <span class="tag">OS Imaging</span>
+            <span class="tag">Lab Admin</span>
+            <span class="tag">IT Support</span>
+            <span class="tag">Preventive Maintenance</span>
+          </div>
+        </div>
+
+        <!-- 3 CLICKABLE IMAGES -->
+        <div class="img-grid reveal">
+
+          <div class="img-tile"
+               data-title="Workstation Assembly &amp; Hardware Installation"
+               data-desc="Assembled and configured multiple workstations including CPU installation, RAM seating, storage drive connections, cable management, and peripheral setup. Verified all hardware components against a lab requirements checklist before proceeding to OS deployment."
+               data-skills="Hardware Assembly, Component Installation, Cable Management, Hardware Diagnostics"
+               data-src="images/networking.jpeg">
+            <img src="images/lab1.png" alt="Workstation assembly and hardware installation" />
+            <div class="zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+            <div class="img-tile-overlay">
+              <h4>Workstation Assembly &amp; Hardware Installation</h4>
+              <p>Multi-station build, component verification, and cable management.</p>
+            </div>
+          </div>
+
+          <div class="img-tile"
+          data-title="Network Rack & Cable Management"
+          data-desc="Set up and organized a network rack including patch panels, switches, and routers. Managed and labeled all ethernet cable runs between devices to ensure clean infrastructure, easy troubleshooting, and reliable connectivity across the lab."
+          data-skills="Network Rack Setup, Cable Management, Patch Panel, Switch Configuration, Infrastructure"
+               data-src="images/WhatsApp Image 2026-03-24 at 11.21.35 PM (1).jpeg">
+            <img src="images/lab0.png" alt="OS imaging and software deployment" />
+            <div class="zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+            <div class="img-tile-overlay">
+                <h4>Computer Lab Hardware Maintenance</h4>
+                <p>Hands-on component inspection, repairs, and upgrades across lab workstations.</p>
+              </div>
+          </div>
+
+          <div class="img-tile"
+          data-title="Computer Lab Hardware Maintenance"
+          data-desc="Performed hands-on hardware maintenance across lab workstations including opening cases, inspecting and reseating internal components such as RAM, cables, and power connectors. Carried out repairs and upgrades to keep all lab computers fully operational."
+          data-skills="Hardware Maintenance, Component Inspection, RAM, Cable Management, Lab Support"
+               data-src="images/aboutme.jpeg">
+            <img src="images/lab2.png" alt="Preventive maintenance and user support" />
+            <div class="zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+            <div class="img-tile-overlay">
+              <h4>Preventive Maintenance &amp; User Support</h4>
+              <p>Scheduled upkeep, patching, and first-level IT support documentation.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Sacha Stines &mdash; IT Systems Technician &amp; Web Developer</p>
+    </div>
+  </footer>
+
+  <!-- ══════════════ LIGHTBOX ══════════════ -->
+  <div id="lightbox" style="
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    background:rgba(4,6,12,0.93);
+    backdrop-filter:blur(14px);
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    overflow-y:auto;
+  ">
+    <div style="
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      max-width:900px;
+      width:100%;
+      margin:auto;
+      overflow:hidden;
+      box-shadow:0 30px 80px rgba(0,0,0,0.7);
+      position:relative;
+    ">
+      <!-- Close button -->
+      <button id="lbClose" aria-label="Close" style="
+        position:absolute;
+        top:14px;right:14px;
+        width:40px;height:40px;
+        background:rgba(10,12,18,0.85);
+        border:1px solid rgba(255,255,255,0.15);
+        border-radius:50%;
+        color:var(--text);
+        font-size:1.1rem;
+        cursor:pointer;
+        display:grid;place-items:center;
+        z-index:10;
+        transition:background 0.2s;
+      "><i class="fa-solid fa-xmark"></i></button>
+
+      <!-- Large image -->
+      <div style="background:#07090f;max-height:520px;overflow:hidden;display:flex;align-items:center;justify-content:center;">
+        <img id="lbImg" src="" alt="" style="
+          width:100%;
+          max-height:520px;
+          object-fit:contain;
+          display:block;
+        " />
+      </div>
+
+      <!-- Text body -->
+      <div style="padding:26px 30px 32px;">
+        <h3 id="lbTitle" style="font-size:1.4rem;margin-bottom:12px;"></h3>
+        <p  id="lbDesc"  style="color:var(--muted);line-height:1.65;margin-bottom:18px;"></p>
+        <div id="lbSkills" style="display:flex;flex-wrap:wrap;gap:10px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    const lightbox = document.getElementById("lightbox");
+    const lbImg    = document.getElementById("lbImg");
+    const lbTitle  = document.getElementById("lbTitle");
+    const lbDesc   = document.getElementById("lbDesc");
+    const lbSkills = document.getElementById("lbSkills");
+    const lbClose  = document.getElementById("lbClose");
+
+    function openLightbox(tile) {
+      // Get the real image src from the <img> inside the tile
+      const imgEl = tile.querySelector("img");
+      lbImg.src = imgEl ? imgEl.src : "";
+      lbImg.alt = imgEl ? imgEl.alt : "";
+
+      // Read text — use the overlay headings/text as fallback if no data attr
+      const overlayH = tile.querySelector(".img-tile-overlay h4");
+      const overlayP = tile.querySelector(".img-tile-overlay p");
+
+      lbTitle.textContent = tile.getAttribute("data-title") || (overlayH ? overlayH.textContent : "");
+      lbDesc.textContent  = tile.getAttribute("data-desc")  || (overlayP ? overlayP.textContent : "");
+
+      // Skills tags
+      lbSkills.innerHTML = "";
+      const skillsRaw = tile.getAttribute("data-skills") || "";
+      skillsRaw.split(",").map(s => s.trim()).filter(Boolean).forEach(s => {
+        const span = document.createElement("span");
+        span.className   = "tag";
+        span.textContent = s;
+        lbSkills.appendChild(span);
+      });
+
+      lightbox.style.display = "flex";
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      lightbox.style.display = "none";
+      document.body.style.overflow = "";
+    }
+
+    // Attach click to every tile
+    document.querySelectorAll(".img-tile").forEach(tile => {
+      tile.style.cursor = "pointer";
+      tile.setAttribute("tabindex", "0");
+      tile.setAttribute("role", "button");
+      tile.addEventListener("click", () => openLightbox(tile));
+      tile.addEventListener("keydown", e => { if (e.key === "Enter") openLightbox(tile); });
+    });
+
+    lbClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
+
+    // Smooth scroll to anchor on load (e.g. projects.html#network)
+    window.addEventListener("load", () => {
+      if (location.hash) {
+        const el = document.querySelector(location.hash);
+        if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 200);
+      }
+    });
+  </script>
+</body>
+</html>
